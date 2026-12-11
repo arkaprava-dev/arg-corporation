@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Production build & TypeScript incremental cache
+dist/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editor & Blender backup files
+.vscode/
+.idea/
+*.blend1
+*.blend2

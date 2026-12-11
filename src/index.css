@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --arg-bg: #070D17;
+    --arg-bg-2: #0D1725;
+    --arg-surface: #142338;
+    --arg-silver: #293D56;
+    --arg-text: #F2F7FF;
+    --arg-text-muted: #9AADC2;
+    --arg-text-subtle: #6A8099;
+    --arg-accent: #65B9FF;
+    --arg-accent-soft: #9BCFFF;
+    --arg-accent-deep: #3B82F6;
+    --arg-accent-glow: rgba(101, 185, 255, 0.22);
+    --arg-font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    --arg-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html {
+    background-color: var(--arg-bg);
+    color: var(--arg-text);
+    font-family: var(--arg-font-body);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s ease;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--arg-bg);
+    color: var(--arg-text);
+    font-family: var(--arg-font-body);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--arg-font-display);
+    letter-spacing: -0.032em;
+  }
+
+  .text-fluid-hero {
+    font-size: clamp(2.65rem, 6.2vw, 5.75rem);
+    line-height: 1.01;
+    letter-spacing: -0.038em;
+  }
+
+  .text-fluid-display {
+    font-size: clamp(2.1rem, 4.2vw, 3.65rem);
+    line-height: 1.06;
+    letter-spacing: -0.032em;
+  }
+
+  .font-serif-editorial {
+    font-family: 'Instrument Serif', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+
+  .font-mono-tech {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom theme-aware scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--arg-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--arg-text-muted) 28%, transparent);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--arg-accent);
+}
+
+/* Liquid Glass Surface — Smoked Obsidian/Midnight in Dark, Bright Crystalline in Light */
+.surface-smoked-glass {
+  background: linear-gradient(155deg, rgba(20, 35, 56, 0.72) 0%, rgba(7, 13, 23, 0.86) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(155, 207, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 28px 80px -20px rgba(0, 0, 0, 0.65);
+  transition: background 0.4s ease, border-color 0.3s ease, box-shadow 0.4s ease;
+}
+
+html[data-theme="light"] .surface-smoked-glass {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(234, 243, 252, 0.76) 100%);
+  border: 1px solid rgba(23, 76, 131, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 20px 55px -16px rgba(23, 76, 131, 0.13);
+}
+
+.surface-liquid-titanium {
+  background: radial-gradient(120% 100% at 15% 0%, rgba(155, 207, 255, 0.14) 0%, rgba(13, 23, 37, 0.92) 55%, rgba(7, 13, 23, 1) 100%);
+  border: 1px solid rgba(155, 207, 255, 0.12);
+}
+
+html[data-theme="light"] .surface-liquid-titanium {
+  background: radial-gradient(120% 100% at 15% 0%, rgba(169, 216, 255, 0.35) 0%, rgba(255, 255, 255, 0.92) 58%, rgba(234, 243, 252, 1) 100%);
+  border: 1px solid rgba(199, 214, 229, 0.8);
+}
+
+/* Fading hairline divider */
+.hairline-fade {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(155, 207, 255, 0.16) 22%, rgba(155, 207, 255, 0.16) 78%, transparent 100%);
+}
+
+html[data-theme="light"] .hairline-fade {
+  background: linear-gradient(90deg, transparent 0%, rgba(23, 76, 131, 0.18) 22%, rgba(23, 76, 131, 0.18) 78%, transparent 100%);
+}
+
+/* Subtle architectural grid */
+.bg-arch-grid {
+  background-size: 96px 96px;
+  background-image:
+    linear-gradient(to right, rgba(155, 207, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(155, 207, 255, 0.03) 1px, transparent 1px);
+}
+
+html[data-theme="light"] .bg-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 76, 131, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 76, 131, 0.045) 1px, transparent 1px);
+}
+
+/* ============================================================================
+ * SEAMLESS LIGHT-THEME & ACCENT BRIDGE FOR ALL 19 PAGES
+ * Preserves dark photographic overlays marked .on-dark-media
+ * ============================================================================ */
+html[data-theme="light"] .bg-\[\#050608\],
+html[data-theme="light"] .bg-\[\#040507\],
+html[data-theme="light"] .bg-\[\#060709\] {
+  background-color: var(--arg-bg) !important;
+}
+
+html[data-theme="light"] .bg-\[\#07090D\],
+html[data-theme="light"] .bg-\[\#090B0F\],
+html[data-theme="light"] .bg-\[\#0B0D12\],
+html[data-theme="light"] .bg-\[\#0B0E16\] {
+  background-color: var(--arg-bg-2) !important;
+}
+
+html[data-theme="light"] .bg-\[\#050608\]\/80,
+html[data-theme="light"] .bg-\[\#050608\]\/75,
+html[data-theme="light"] .bg-\[\#050608\]\/70,
+html[data-theme="light"] .bg-\[\#050608\]\/60,
+html[data-theme="light"] .bg-\[\#0B0D12\]\/80,
+html[data-theme="light"] .bg-\[\#0B0D12\]\/75,
+html[data-theme="light"] .bg-\[\#040507\]\/55 {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+}
+
+html[data-theme="light"] .text-white:not(.preserve-white) {
+  color: var(--arg-text) !important;
+}
+
+html[data-theme="light"] .bg-\[\#10243B\],
+html[data-theme="light"] .bg-\[\#10243B\] *,
+html[data-theme="light"] .bg-\[\#F4F6FA\],
+html[data-theme="light"] .bg-\[\#F4F6FA\] * {
+  color: #F4F9FF !important;
+}
+
+html[data-theme="light"] .text-\[\#F4F6FA\],
+html[data-theme="light"] .text-\[\#F2F4F8\],
+html[data-theme="light"] .text-\[\#E2E8F0\],
+html[data-theme="light"] .text-\[\#E2E6EE\] {
+  color: var(--arg-text) !important;
+}
+
+html[data-theme="light"] .text-\[\#C5CCD9\],
+html[data-theme="light"] .text-\[\#9CA3B4\],
+html[data-theme="light"] .text-\[\#9DA5B4\],
+html[data-theme="light"] .text-\[\#B4BAC5\] {
+  color: var(--arg-text-muted) !important;
+}
+
+html[data-theme="light"] .text-\[\#666E7E\] {
+  color: var(--arg-text-subtle) !important;
+}
+
+html[data-theme="light"] .text-\[\#DBEAFE\] {
+  color: var(--arg-accent-deep) !important;
+}
+
+html[data-theme="light"] .bg-\[\#F4F6FA\] {
+  background-color: #10243B !important;
+  color: #F4F9FF !important;
+}
+
+html[data-theme="light"] .border-white\/\[0\.08\],
+html[data-theme="light"] .border-white\/\[0\.1\],
+html[data-theme="light"] .border-white\/\[0\.12\],
+html[data-theme="light"] .border-white\/10,
+html[data-theme="light"] .border-white\/12,
+html[data-theme="light"] .border-white\/15,
+html[data-theme="light"] .border-white\/20 {
+  border-color: rgba(23, 76, 131, 0.14) !important;
+}
+
+html[data-theme="light"] .divide-white\/\[0\.08\] > :not(:last-child) {
+  border-color: rgba(23, 76, 131, 0.12) !important;
+}
+
+/* Keep accent tokens reactive in both light and dark modes */
+.text-\[\#3B82F6\] {
+  color: var(--arg-accent) !important;
+}
+.bg-\[\#3B82F6\] {
+  background-color: var(--arg-accent) !important;
+}
+.border-\[\#3B82F6\] {
+  border-color: var(--arg-accent) !important;
+}
+
+/* Ensure media overlays preserve crisp white contrast on dark photography */
+.on-dark-media,
+.on-dark-media * {
+  color: #F4F6FA !important;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 1.5px solid var(--arg-accent);
+  outline-offset: 3px;
+}
